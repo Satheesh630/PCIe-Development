@@ -1,5 +1,4 @@
 #include"../include/header.h"
-#define DRV_NAME   "pcie_ssd_probe"
 
 #define VENDOR_ID  0x15b7  
 #define DEVICE_ID  0x5019  
@@ -13,29 +12,40 @@ MODULE_DEVICE_TABLE(pci, pcie_ssd_ids);
 static int pcie_ssd_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 {
 	int ret;
-	struct dev_info device;
-	dev_info(&pdev->dev, "%s: probe called for %04x:%04x (bus %02x, slot %02x, func %x)\n", DRV_NAME, pdev->vendor, pdev->device,
-		 
-		pdev->bus->number, PCI_SLOT(pdev->devfn), PCI_FUNC(pdev->devfn));
-
-	/* Managed enable: automatically disabled when the driver detaches */
-	ret = pcim_enable_device(pdev);
-	if (ret) {
-		dev_err(&pdev->dev, "failed to enable PCI device: %d\n", ret);
+	struct pcie_ssd_dev ssd; 
+	ssd.pdev=pdev;
+	dev_info(&pdev->dev, "%s: probe called for %04x:%04x (bus %02x, slot %02x, func %x)\n", DRV_NAME, pdev->vendor, pdev->device,pdev->bus->number, PCI_SLOT(pdev->devfn), PCI_FUNC(pdev->devfn));
+	//Using managed api's
+	ret=pcie_ssd_enable_device(&ssd);
+	if(ret)
+	{
+		dev_info(&pdev->dev,"PCIe enable failed\n");	
 		return ret;
 	}
-
+	ret=pcie_ssd_map_bar(&ssd);
+	if(ret)
+	{	dev_info(&pdev->dev,"Failed to map BAR0 register\n");	
+		return ret;
+	}
 	pci_set_master(pdev);
-
+	
 	dev_info(&pdev->dev, "%s: device enabled, BAR0 start=0x%llx len=%llu\n",
 		 DRV_NAME, (unsigned long long)pci_resource_start(pdev, 0),
 		 (unsigned long long)pci_resource_len(pdev, 0));
+	pr_info("BAR0 mapping successfull BAR0 Virt address:%p\n",ssd.bar0);
 // printing configuration space detatils 
 u16 vendor_id, device_id;
 pci_read_config_word(pdev,PCI_VENDOR_ID,&vendor_id);
 pci_read_config_word(pdev,PCI_DEVICE_ID,&device_id);
 	print_header(pdev); 	
-
+	u32 version;
+	ret=nvme_read_version(&ssd,&version);
+	if(ret)
+	{
+		dev_info(&pdev->dev,"Failed to read version\n");
+		return ret;
+	}
+	dev_info(&pdev->dev,"NVMe Version:%d\n",version);
 
 	return 0;
 }
