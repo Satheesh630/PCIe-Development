@@ -2,12 +2,11 @@
 #ifndef NVME_COMMANDS_H
 #define NVME_COMMANDS_H
 
-#include"header.h"
 
 #include <linux/types.h>
 
 /* NVMe Submission Queue Entry: 64 bytes */
-struct nvme_command {
+/*struct nvme_command {
     __u8  opcode;
     __u8  flags;
     __le16 cid;
@@ -26,10 +25,10 @@ struct nvme_command {
     __le32 cdw13;
     __le32 cdw14;
     __le32 cdw15;
-} __attribute__((packed));
+} __attribute__((packed));*/
 
 /* NVMe Completion Queue Entry: 16 bytes */
-struct nvme_completion {
+/*struct nvme_completion {
     __le32 result;
     __le32 rsvd;
     __le16 sq_head;
@@ -37,7 +36,7 @@ struct nvme_completion {
     __le16 cid;
     __le16 status;
 } __attribute__((packed));
-
+*/
 /* NVMe opcodes */
 #define NVME_ADMIN_IDENTIFY          0x06
 #define NVME_ADMIN_CREATE_IO_SQ      0x01

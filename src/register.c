@@ -34,22 +34,24 @@ int pcie_ssd_write_reg(struct pcie_ssd_dev *ssd,
 }
 
 /* Read 64-bit CAP register */
+/* Read NVMe version */
 int nvme_read_cap(struct pcie_ssd_dev *ssd, u64 *cap)
 {
     if (!ssd || !ssd->bar0 || !cap)
         return -EINVAL;
 
-    if (ssd->bar0_len < sizeof(u64))
+    /* Check whether the complete 64-bit register fits in BAR0 */
+    if (ssd->bar0_len < NVME_REG_CAP + sizeof(u64))
         return -EINVAL;
 
+    /* Read 64-bit CAP register */
     *cap = readq(ssd->bar0 + NVME_REG_CAP);
 
+    /* Store the raw register value */
     ssd->cap = *cap;
 
     return 0;
 }
-
-/* Read NVMe version */
 int nvme_read_version(struct pcie_ssd_dev *ssd, u32 *version)
 {
     int ret;
@@ -71,7 +73,19 @@ int nvme_read_csts(struct pcie_ssd_dev *ssd, u32 *csts)
 
     if (!ret)
         ssd->csts = *csts;
+u32 status=*csts;
 
+dev_info(&ssd->pdev->dev,
+         "CSTS raw       : 0x%08x\n", status);
+
+dev_info(&ssd->pdev->dev,
+         "Controller RDY : %u\n", !!(status & BIT(0)));
+
+dev_info(&ssd->pdev->dev,
+         "Controller CFS : %u\n", !!(status & BIT(1)));
+
+dev_info(&ssd->pdev->dev,
+         "Subsystem Reset: %u\n", !!(status & BIT(3)));
     return ret;
 }
 

@@ -10,6 +10,22 @@
 #include<linux/delay.h>
 #include <linux/byteorder/generic.h>
 #include <asm/byteorder.h>
+#include<linux/nvme.h>
+#include<linux/dma-mapping.h>
+#include<linux/overflow.h>
+#include<linux/slab.h>
+#include<linux/string.h>
+#include <linux/iopoll.h>
+//#define NVME_REG_VS 0x08
+//#define NVME_REG_CAP 0x00
+//#define NVME_REG_AQA      0x0024
+//#define NVME_REG_ASQ      0x0028
+//#define NVME_REG_ACQ      0x0030
+#define ADMIN_QUEUE_DEPTH 64
+
+
+#define NVME_DOORBELL_BASE 0x1000
+#define  NVME_READ_TIMEOUT_MS 5000
 
 #define DRV_NAME " PCIe NVMe driver"
 /* Controller Capability register 64 bit
@@ -78,77 +94,128 @@ The controller writes command completion entries into this queue.
 #define NVME_REG_ACQ       0x30
 
 #define NVME_CSTS_RDY      BIT(0)
-#define NVME_CC_ENABLE     BIT(0)
+#define NVME_CC_EN     BIT(0)
+#define NVME_CSTS_CFS BIT(1)
+#define NVME_CC_IOSQES    (6 << 16)
+#define NVME_CC_IOCQES    (4 << 20)
+#define NVME_CC_CONFIG    (NVME_CC_IOSQES | NVME_CC_IOCQES)
+
+struct nvme_queue
+{
+    u16 qid;
+    u16 depth;
+
+    /* Submission Queue */
+    struct nvme_command *sq;
+    dma_addr_t sq_dma;
+
+    /* Completion Queue */
+    struct nvme_completion *cq;
+    dma_addr_t cq_dma;
+
+    /* Queue management */
+    u16 sq_tail;
+    u16 cq_head;
+
+    u16 next_cid;
+    u8 phase;
+
+    struct mutex lock;
+};
 
 
-struct pcie_ssd_dev {
-
+struct pcie_ssd_dev
+{
+    /* PCI device */
     struct pci_dev *pdev;
 
+    /* BAR0 */
     void __iomem *bar0;
     resource_size_t bar0_len;
 
-    /* Admin queue memory */
-    void *admin_sq;
-    void *admin_cq;
+    /* NVMe queues */
+    struct nvme_queue admin_queue;
+    struct nvme_queue io_queue;
 
-    dma_addr_t admin_sq_dma;
-    dma_addr_t admin_cq_dma;
+    /* Identify buffer */
+    void *identify_buffer;
+    dma_addr_t identify_dma;
 
-    /* I/O queue memory */
-    void *io_sq;
-    void *io_cq;
+    /* Controller information */
+    u64 cap;
+    u32 version;
+    u32 csts;
+	u32 max_queue_entries;
+    bool contiguous_queues;
+    u8 arbitration_mechanisms;
+    u32 controller_timeout_ms;
+    u8 doorbell_stride;
+    u8 command_sets_supported;
+    u8 mpsmin;
+    u8 mpsmax;
+    
+	u32 controller_status;
+// Admin Queue
 
-    dma_addr_t io_sq_dma;
-    dma_addr_t io_cq_dma;
+struct nvme_command *admin_sq;
+struct nvme_completion *admin_cq;
 
-    /* Block layer */
+dma_addr_t admin_sq_dma;
+dma_addr_t admin_cq_dma;
+
+u16 admin_sq_tail;
+u16 admin_cq_head;
+
+u16 admin_queue_depth;
+u8 admin_cq_phase;
+
+	bool controller_ready;
+    /* Block layer - for future integration */
     struct blk_mq_tag_set tag_set;
     struct gendisk *disk;
 
     /* Interrupt */
     int irq;
 
-    /* Controller information */
-    u64 cap;
-    u32 version;
-    u32 csts;
-
-    bool controller_ready;
-
- struct nvme_command *sq;
-    struct nvme_completion *cq;
-
-    dma_addr_t sq_dma;
-    dma_addr_t cq_dma;
-
-    u16 qid;
-    u16 depth;
-
-    u16 sq_tail;
-    u16 cq_head;
-
-    u16 next_cid;
-
-    u8 phase;
-    struct mutex lock;
+    /* Namespace information */
+    u32 namespace_id;
+    u32 lba_size;
+    u64 namespace_size;
 };
 
+//In src.c
 void print_header(struct pci_dev *pdev);
+void pcie_ssd_print_cap(struct pcie_ssd_dev *ssd);
+int nvme_disable_controller(struct pcie_ssd_dev *ssd);
+int nvme_enable_controller(struct pcie_ssd_dev *ssd);
+void nvme_print_identify_namespace(struct pcie_ssd_dev *ssd);
+// In dma.c
+int nvme_alloc_admin_queues(struct pcie_ssd_dev *ssd);
+void nvme_free_queues(struct pcie_ssd_dev *ssd);
+//In admin_queue.c
+int nvme_configure_admin_queue(struct pcie_ssd_dev *ssd);
+int nvme_process_admin_cq(struct pcie_ssd_dev *ssd,u16 expected_cid,struct nvme_completion *result,unsigned long timeout_ms);
+int nvme_submit_admin_cmd(struct pcie_ssd_dev *ssd,struct nvme_command *cmd,struct nvme_completion *result);
+
 int pcie_ssd_enable_device(struct pcie_ssd_dev *ssd);
 int pcie_ssd_map_bar(struct pcie_ssd_dev *ssd);
 void pcie_ssd_set_master(struct pcie_ssd_dev *ssd);
 
 int pcie_ssd_read_reg(struct pcie_ssd_dev *ssd,u32 offset, u32 *value);
 int pcie_ssd_write_reg(struct pcie_ssd_dev *ssd,u32 offset, u32 value);
+void pcie_ssd_init_struct(struct pcie_ssd_dev *ssd,struct pci_dev *pdev);
+// In register.c
 int nvme_read_cap(struct pcie_ssd_dev *ssd, u64 *cap);
-int nvme_read_version(struct pcie_ssd_dev *ssd, u32 *version);
 int nvme_read_csts(struct pcie_ssd_dev *ssd, u32 *csts);
+int nvme_read_version(struct pcie_ssd_dev *ssd, u32 *version);
+int pcie_ssd_read_reg(struct pcie_ssd_dev *ssd,u32 offset, u32 *value);
+int pcie_ssd_write_reg(struct pcie_ssd_dev *ssd,u32 offset, u32 value);
+// In doorbell.c
+int nvme_ring_doorbell(struct pcie_ssd_dev *ssd,u16 qid,bool completion,u16 value);
 
-
-int nvme_wait_ready(struct pcie_ssd_dev *ssd,bool ready,unsigned long timeout_ms);
-int nvme_validate_controller(struct pcie_ssd_dev *ssd);
-
-int nvme_alloc_admin_queues(struct pcie_ssd_dev *ssd);
-void nvme_free_queues(struct pcie_ssd_dev *ssd);
+// In admin_command.c
+int nvme_identify_controller(struct pcie_ssd_dev *ssd);
+int nvme_identify_namespace(struct pcie_ssd_dev *ssd);
+int nvme_create_io_cq(struct pcie_ssd_dev *ssd);
+int nvme_create_io_sq(struct pcie_ssd_dev *ssd);
 #endif

@@ -1,0 +1,60 @@
+- Map the NVMe controller's BAR.
+- Initialize the NVMe controller.
+- Create Admin Submission and Completion Queues.
+- Identify the SSD namespace.
+- Create I/O Submission and Completion Queues.
+- Submit NVMe read/write commands.
+- Handle DMA and command completion.
+- Register a block device.
+
+
+
+Enable PCIe device and map BAR0.
+Read CC.EN and disable the NVMe controller if enabled.
+Wait for CSTS.RDY = 0.
+Allocate Admin SQ and CQ using DMA.
+Program AQA, ASQ and ACQ.
+Configure CC and set CC.EN = 1.
+Wait for CSTS.RDY = 1.
+Submit Identify Controller command.
+
+
+
+PCIe initialization and Admin Queue
+
+Your current milestone.
+
+Completed
+Identify Controller
+
+Retrieve controller capabilities and information.
+
+Next step
+Identify Namespace
+
+Discover namespace capacity, block size and namespace properties.
+
+Get Log Page
+
+Retrieve SMART/Health information, error logs and controller statistics.
+
+Get Features / Set Features
+
+Read and configure controller features.
+
+Create I/O Completion Queue
+
+Implement Create I/O CQ.
+
+Create I/O Submission Queue
+
+Implement Create I/O SQ.
+
+NVMe Read / Write
+
+Implement actual block read and write commands.
+
+Linux Block Layer Integration
+
+Register your SSD as a Linux block device.
+

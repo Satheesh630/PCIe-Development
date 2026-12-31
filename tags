@@ -1,0 +1,167 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/ubuntu/PCIe-Development/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+ADMIN_CQ	src/dma.c	/^#define ADMIN_CQ /;"	d	file:
+ADMIN_QUEUE_DEPTH	include/header.h	/^#define ADMIN_QUEUE_DEPTH /;"	d
+ADMIN_QUEUE_SIZE	src/dma.c	/^#define ADMIN_QUEUE_SIZE /;"	d	file:
+DEVICE_ID	src/main.c	/^#define DEVICE_ID /;"	d	file:
+DRV_NAME	include/header.h	/^#define DRV_NAME /;"	d
+HEADER_H	include/header.h	/^#define HEADER_H$/;"	d
+KDIR	Makefile	/^KDIR ?= \/lib\/modules\/$(shell uname -r)\/build$/;"	m
+NVME_ADMIN_CQ_SIZE	include/nvme_commands.h	/^#define NVME_ADMIN_CQ_SIZE /;"	d
+NVME_ADMIN_CREATE_IO_CQ	include/nvme_commands.h	/^#define NVME_ADMIN_CREATE_IO_CQ /;"	d
+NVME_ADMIN_CREATE_IO_SQ	include/nvme_commands.h	/^#define NVME_ADMIN_CREATE_IO_SQ /;"	d
+NVME_ADMIN_IDENTIFY	include/nvme_commands.h	/^#define NVME_ADMIN_IDENTIFY /;"	d
+NVME_ADMIN_QID	include/nvme_commands.h	/^#define NVME_ADMIN_QID /;"	d
+NVME_ADMIN_SET_FEATURES	src/read.c	/^#define NVME_ADMIN_SET_FEATURES /;"	d	file:
+NVME_ADMIN_SQ_SIZE	include/nvme_commands.h	/^#define NVME_ADMIN_SQ_SIZE /;"	d
+NVME_CC_ENABLE	include/header.h	/^#define NVME_CC_ENABLE /;"	d
+NVME_CC_IOCQES	src/read.c	/^#define NVME_CC_IOCQES /;"	d	file:
+NVME_CC_IOSQES	src/read.c	/^#define NVME_CC_IOSQES /;"	d	file:
+NVME_CMD_READ	src/read.c	/^#define NVME_CMD_READ /;"	d	file:
+NVME_COMMANDS_H	include/nvme_commands.h	/^#define NVME_COMMANDS_H$/;"	d
+NVME_CSTS_RDY	include/header.h	/^#define NVME_CSTS_RDY /;"	d
+NVME_DOORBELL_BASE	include/header.h	/^#define NVME_DOORBELL_BASE /;"	d
+NVME_DOORBELL_BASE	src/doorbell.c	/^#define NVME_DOORBELL_BASE /;"	d	file:
+NVME_FEAT_NUM_QUEUES	src/read.c	/^#define NVME_FEAT_NUM_QUEUES /;"	d	file:
+NVME_IDENTIFY_CTRL	include/nvme_commands.h	/^#define NVME_IDENTIFY_CTRL /;"	d
+NVME_IDENTIFY_NS	include/nvme_commands.h	/^#define NVME_IDENTIFY_NS /;"	d
+NVME_IDENTIFY_SIZE	src/admin_commands.c	/^#define NVME_IDENTIFY_SIZE /;"	d	file:
+NVME_IO_CQ_SIZE	include/nvme_commands.h	/^#define NVME_IO_CQ_SIZE /;"	d
+NVME_IO_QID	include/nvme_commands.h	/^#define NVME_IO_QID /;"	d
+NVME_IO_SQ_SIZE	include/nvme_commands.h	/^#define NVME_IO_SQ_SIZE /;"	d
+NVME_MAX_READ_BYTES	src/read.c	/^#define NVME_MAX_READ_BYTES /;"	d	file:
+NVME_PAGE_SIZE	src/read.c	/^#define NVME_PAGE_SIZE /;"	d	file:
+NVME_QUEUE_DEPTH	include/nvme_commands.h	/^#define NVME_QUEUE_DEPTH /;"	d
+NVME_READ_TIMEOUT_MS	include/header.h	/^#define  NVME_READ_TIMEOUT_MS /;"	d
+NVME_REG_ACQ	include/header.h	/^#define NVME_REG_ACQ /;"	d
+NVME_REG_AQA	include/header.h	/^#define NVME_REG_AQA /;"	d
+NVME_REG_ASQ	include/header.h	/^#define NVME_REG_ASQ /;"	d
+NVME_REG_CAP	include/header.h	/^#define NVME_REG_CAP /;"	d
+NVME_REG_CC	include/header.h	/^#define NVME_REG_CC /;"	d
+NVME_REG_CSTS	include/header.h	/^#define NVME_REG_CSTS /;"	d
+NVME_REG_INTMC	include/header.h	/^#define NVME_REG_INTMC /;"	d
+NVME_REG_INTMS	include/header.h	/^#define NVME_REG_INTMS /;"	d
+NVME_REG_VS	include/header.h	/^#define NVME_REG_VS /;"	d
+VENDOR_ID	src/main.c	/^#define VENDOR_ID /;"	d	file:
+admin_cq	include/header.h	/^struct nvme_completion *admin_cq;$/;"	m	struct:pcie_ssd_dev	typeref:struct:nvme_completion *
+admin_cq_dma	include/header.h	/^dma_addr_t admin_cq_dma;$/;"	m	struct:pcie_ssd_dev	typeref:typename:dma_addr_t
+admin_cq_head	include/header.h	/^u16 admin_cq_head;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u16
+admin_cq_phase	include/header.h	/^u8 admin_cq_phase;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u8
+admin_queue	include/header.h	/^    struct nvme_queue admin_queue;$/;"	m	struct:pcie_ssd_dev	typeref:struct:nvme_queue
+admin_queue_depth	include/header.h	/^u16 admin_queue_depth;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u16
+admin_sq	include/header.h	/^struct nvme_command *admin_sq;$/;"	m	struct:pcie_ssd_dev	typeref:struct:nvme_command *
+admin_sq_dma	include/header.h	/^dma_addr_t admin_sq_dma;$/;"	m	struct:pcie_ssd_dev	typeref:typename:dma_addr_t
+admin_sq_tail	include/header.h	/^u16 admin_sq_tail;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u16
+all	Makefile	/^all:$/;"	t
+arbitration_mechanisms	include/header.h	/^    u8 arbitration_mechanisms;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u8
+bar0	include/header.h	/^    void __iomem *bar0;$/;"	m	struct:pcie_ssd_dev	typeref:typename:void __iomem *
+bar0_len	include/header.h	/^    resource_size_t bar0_len;$/;"	m	struct:pcie_ssd_dev	typeref:typename:resource_size_t
+cap	include/header.h	/^    u64 cap;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u64
+cdw10	include/nvme_commands.h	/^    __le32 cdw10;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw11	include/nvme_commands.h	/^    __le32 cdw11;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw12	include/nvme_commands.h	/^    __le32 cdw12;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw13	include/nvme_commands.h	/^    __le32 cdw13;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw14	include/nvme_commands.h	/^    __le32 cdw14;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw15	include/nvme_commands.h	/^    __le32 cdw15;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw2	include/nvme_commands.h	/^    __le32 cdw2;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cdw3	include/nvme_commands.h	/^    __le32 cdw3;$/;"	m	struct:nvme_command	typeref:typename:__le32
+cid	include/nvme_commands.h	/^    __le16 cid;$/;"	m	struct:nvme_command	typeref:typename:__le16
+cid	include/nvme_commands.h	/^    __le16 cid;$/;"	m	struct:nvme_completion	typeref:typename:__le16
+clean	Makefile	/^clean:$/;"	t
+command_sets_supported	include/header.h	/^    u8 command_sets_supported;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u8
+contiguous_queues	include/header.h	/^    bool contiguous_queues;$/;"	m	struct:pcie_ssd_dev	typeref:typename:bool
+controller_ready	include/header.h	/^	bool controller_ready;$/;"	m	struct:pcie_ssd_dev	typeref:typename:bool
+controller_status	include/header.h	/^	u32 controller_status;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
+controller_timeout_ms	include/header.h	/^    u32 controller_timeout_ms;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
+cq	include/header.h	/^    struct nvme_completion *cq;$/;"	m	struct:nvme_queue	typeref:struct:nvme_completion *
+cq_dma	include/header.h	/^    dma_addr_t cq_dma;$/;"	m	struct:nvme_queue	typeref:typename:dma_addr_t
+cq_head	include/header.h	/^    u16 cq_head;$/;"	m	struct:nvme_queue	typeref:typename:u16
+csts	include/header.h	/^    u32 csts;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
+depth	include/header.h	/^    u16 depth;$/;"	m	struct:nvme_queue	typeref:typename:u16
+disk	include/header.h	/^    struct gendisk *disk;$/;"	m	struct:pcie_ssd_dev	typeref:struct:gendisk *
+doorbell_stride	include/header.h	/^    u8 doorbell_stride;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u8
+flags	include/nvme_commands.h	/^    __u8  flags;$/;"	m	struct:nvme_command	typeref:typename:__u8
+identify_buffer	include/header.h	/^    void *identify_buffer;$/;"	m	struct:pcie_ssd_dev	typeref:typename:void *
+identify_dma	include/header.h	/^    dma_addr_t identify_dma;$/;"	m	struct:pcie_ssd_dev	typeref:typename:dma_addr_t
+io_queue	include/header.h	/^    struct nvme_queue io_queue;$/;"	m	struct:pcie_ssd_dev	typeref:struct:nvme_queue
+irq	include/header.h	/^    int irq;$/;"	m	struct:pcie_ssd_dev	typeref:typename:int
+lba_size	include/header.h	/^    u32 lba_size;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
+lock	include/header.h	/^    struct mutex lock;$/;"	m	struct:nvme_queue	typeref:struct:mutex
+main-y	Makefile	/^main-y := src\/main.o src\/src.o src\/pci.o src\/register.o src\/dma.o src\/admin_queue.o src\/d/;"	m
+max_queue_entries	include/header.h	/^	u32 max_queue_entries;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
+mpsmax	include/header.h	/^    u8 mpsmax;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u8
+mpsmin	include/header.h	/^    u8 mpsmin;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u8
+mptr	include/nvme_commands.h	/^    __le64 mptr;$/;"	m	struct:nvme_command	typeref:typename:__le64
+namespace_id	include/header.h	/^    u32 namespace_id;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
+namespace_size	include/header.h	/^    u64 namespace_size;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u64
+next_cid	include/header.h	/^    u16 next_cid;$/;"	m	struct:nvme_queue	typeref:typename:u16
+nsid	include/nvme_commands.h	/^    __le32 nsid;$/;"	m	struct:nvme_command	typeref:typename:__le32
+nvme_alloc_admin_queues	src/dma.c	/^int nvme_alloc_admin_queues(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_alloc_admin_queues	src/queue_memory.c	/^int nvme_alloc_admin_queues(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_alloc_io_queues	src/queue_memory.c	/^int nvme_alloc_io_queues(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_alloc_queue	src/queue_memory.c	/^static int nvme_alloc_queue(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int	file:
+nvme_command	include/nvme_commands.h	/^struct nvme_command {$/;"	s
+nvme_completion	include/nvme_commands.h	/^struct nvme_completion {$/;"	s
+nvme_configure_admin_queue	src/admin_queue.c	/^int nvme_configure_admin_queue(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_create_io_cq	src/admin_commands.c	/^int nvme_create_io_cq(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_create_io_sq	src/admin_commands.c	/^int nvme_create_io_sq(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_free_queues	src/dma.c	/^void nvme_free_queues(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:void
+nvme_free_queues	src/queue_memory.c	/^void nvme_free_queues(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:void
+nvme_get_lba_size	src/read.c	/^int nvme_get_lba_size(struct pcie_ssd_dev *ssd, u32 *lba_size)$/;"	f	typeref:typename:int
+nvme_identify_controller	src/admin_commands.c	/^int nvme_identify_controller(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_identify_namespace	src/admin_commands.c	/^int nvme_identify_namespace(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_init_controller	src/read.c	/^int nvme_init_controller(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_process_admin_cq	src/admin_queue.c	/^int nvme_process_admin_cq(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+nvme_process_io_cq	src/io_queue.c	/^int nvme_process_io_cq(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+nvme_queue	include/header.h	/^struct nvme_queue$/;"	s
+nvme_read_blocks	src/read.c	/^int nvme_read_blocks(struct pcie_ssd_dev *ssd, u32 nsid, u64 slba,$/;"	f	typeref:typename:int
+nvme_read_cap	src/register.c	/^int nvme_read_cap(struct pcie_ssd_dev *ssd, u64 *cap)$/;"	f	typeref:typename:int
+nvme_read_csts	src/register.c	/^int nvme_read_csts(struct pcie_ssd_dev *ssd, u32 *csts)$/;"	f	typeref:typename:int
+nvme_read_version	src/register.c	/^int nvme_read_version(struct pcie_ssd_dev *ssd, u32 *version)$/;"	f	typeref:typename:int
+nvme_ring_doorbell	src/doorbell.c	/^ int nvme_ring_doorbell(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+nvme_set_num_queues	src/read.c	/^static int nvme_set_num_queues(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int	file:
+nvme_setup_io_path	src/read.c	/^int nvme_setup_io_path(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_submit_admin_cmd	src/admin_queue.c	/^int nvme_submit_admin_cmd(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+nvme_submit_io_cmd	src/io_queue.c	/^int nvme_submit_io_cmd(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+nvme_teardown	src/read.c	/^void nvme_teardown(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:void
+nvme_validate_controller	src/controller.c	/^int nvme_validate_controller(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+nvme_wait_ready	src/controller.c	/^int nvme_wait_ready(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+opcode	include/nvme_commands.h	/^    __u8  opcode;$/;"	m	struct:nvme_command	typeref:typename:__u8
+pcie_ssd_dev	include/header.h	/^struct pcie_ssd_dev$/;"	s
+pcie_ssd_driver	src/main.c	/^static struct pci_driver pcie_ssd_driver = {$/;"	v	typeref:struct:pci_driver	file:
+pcie_ssd_enable_device	src/pci.c	/^int pcie_ssd_enable_device(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+pcie_ssd_ids	src/main.c	/^static const struct pci_device_id pcie_ssd_ids[] = {$/;"	v	typeref:typename:const struct pci_device_id[]	file:
+pcie_ssd_init_struct	src/src.c	/^void pcie_ssd_init_struct(struct pcie_ssd_dev *ssd,struct pci_dev *pdev)$/;"	f	typeref:typename:void
+pcie_ssd_map_bar	src/pci.c	/^int pcie_ssd_map_bar(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:int
+pcie_ssd_print_cap	src/src.c	/^void pcie_ssd_print_cap(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:void
+pcie_ssd_probe	src/main.c	/^static int pcie_ssd_probe(struct pci_dev *pdev, const struct pci_device_id *id)$/;"	f	typeref:typename:int	file:
+pcie_ssd_read_reg	src/register.c	/^int pcie_ssd_read_reg(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+pcie_ssd_remove	src/main.c	/^static void pcie_ssd_remove(struct pci_dev *pdev)$/;"	f	typeref:typename:void	file:
+pcie_ssd_set_master	src/pci.c	/^void pcie_ssd_set_master(struct pcie_ssd_dev *ssd)$/;"	f	typeref:typename:void
+pcie_ssd_write_reg	src/register.c	/^int pcie_ssd_write_reg(struct pcie_ssd_dev *ssd,$/;"	f	typeref:typename:int
+pdev	include/header.h	/^    struct pci_dev *pdev;$/;"	m	struct:pcie_ssd_dev	typeref:struct:pci_dev *
+phase	include/header.h	/^    u8 phase;$/;"	m	struct:nvme_queue	typeref:typename:u8
+print_header	src/src.c	/^void print_header(struct pci_dev *pdev)$/;"	f	typeref:typename:void
+prp1	include/nvme_commands.h	/^    __le64 prp1;$/;"	m	struct:nvme_command	typeref:typename:__le64
+prp2	include/nvme_commands.h	/^    __le64 prp2;$/;"	m	struct:nvme_command	typeref:typename:__le64
+qid	include/header.h	/^    u16 qid;$/;"	m	struct:nvme_queue	typeref:typename:u16
+result	include/nvme_commands.h	/^    __le32 result;$/;"	m	struct:nvme_completion	typeref:typename:__le32
+rsvd	include/nvme_commands.h	/^    __le32 rsvd;$/;"	m	struct:nvme_completion	typeref:typename:__le32
+sq	include/header.h	/^    struct nvme_command *sq;$/;"	m	struct:nvme_queue	typeref:struct:nvme_command *
+sq_dma	include/header.h	/^    dma_addr_t sq_dma;$/;"	m	struct:nvme_queue	typeref:typename:dma_addr_t
+sq_head	include/nvme_commands.h	/^    __le16 sq_head;$/;"	m	struct:nvme_completion	typeref:typename:__le16
+sq_id	include/nvme_commands.h	/^    __le16 sq_id;$/;"	m	struct:nvme_completion	typeref:typename:__le16
+sq_tail	include/header.h	/^    u16 sq_tail;$/;"	m	struct:nvme_queue	typeref:typename:u16
+ssd	src/main.c	/^struct pcie_ssd_dev *ssd;$/;"	v	typeref:struct:pcie_ssd_dev *
+status	include/nvme_commands.h	/^    __le16 status;$/;"	m	struct:nvme_completion	typeref:typename:__le16
+tag_set	include/header.h	/^    struct blk_mq_tag_set tag_set;$/;"	m	struct:pcie_ssd_dev	typeref:struct:blk_mq_tag_set
+version	include/header.h	/^    u32 version;$/;"	m	struct:pcie_ssd_dev	typeref:typename:u32
